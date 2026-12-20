@@ -1,0 +1,139 @@
+import json
+import math
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from sakangate.allocate import (gate_for, remaining_hazard_share,
+                                sakan_allocate, spatial_weight)
+from sakangate.cli import assess
+from sakangate.features import FEATURES, derive
+from sakangate.model import load_model, predict_proba, safety_upper
+
+DISTRICTS = [
+    {"name": "Near fragile", "distance_km": 10, "occupants": 5000, "fragility": 0.9, "buildings": 200},
+    {"name": "Far sturdy", "distance_km": 120, "occupants": 5000, "fragility": 0.3, "buildings": 200},
+    {"name": "Mid", "distance_km": 50, "occupants": 2000, "fragility": 0.6, "buildings": 100},
+]
+AFTER = [{"days_after": 0.5 + i * 0.3, "magnitude": 5.6 - i * 0.1,
+          "distance_km": 20 + i * 5, "depth_km": 10} for i in range(12)]
+
+
+class TestFeatures(unittest.TestCase):
+    def test_feature_set_complete(self):
+        feats, extras = derive(7.8, 10, 7, AFTER)
+        self.assertEqual(set(feats), set(FEATURES))
+        self.assertTrue(all(math.isfinite(v) for v in feats.values()))
+        self.assertEqual(extras["n55"], 2)
+
+    def test_future_events_ignored(self):
+        future = AFTER + [{"days_after": 20, "magnitude": 6.5, "distance_km": 5, "depth_km": 10}]
+        f1, _ = derive(7.8, 10, 7, AFTER)
+        f2, _ = derive(7.8, 10, 7, future)
+        self.assertEqual(f1, f2)
+
+    def test_no_aftershocks(self):
+        feats, extras = derive(6.8, 18, 3, [])
+        self.assertEqual(extras["n_aftershocks"], 0)
+        self.assertTrue(all(math.isfinite(v) for v in feats.values()))
+
+    def test_more_aftershocks_raise_expectation(self):
+        _, quiet = derive(7.0, 10, 7, AFTER[:2])
+        _, busy = derive(7.0, 10, 7, AFTER)
+        self.assertGreater(busy["expected_damaging_adapted"],
+                           quiet["expected_damaging_adapted"])
+
+
+class TestModel(unittest.TestCase):
+    def test_model_ships_and_predicts_in_range(self):
+        model = load_model()
+        self.assertGreater(len(model["stumps"]), 50)
+        feats, _ = derive(7.8, 10, 7, AFTER)
+        p = predict_proba(feats, model)
+        self.assertTrue(0.0 < p < 1.0)
+
+    def test_busier_sequence_scores_higher(self):
+        model = load_model()
+        quiet, _ = derive(6.6, 30, 30, AFTER[:1])
+        busy, _ = derive(7.8, 10, 1, AFTER)
+        self.assertGreater(predict_proba(busy, model), predict_proba(quiet, model))
+
+    def test_safety_upper_inflates_odds_not_past_one(self):
+        for p in (0.01, 0.1, 0.5, 0.9):
+            upper = safety_upper(p)
+            self.assertGreaterEqual(upper, p)
+            self.assertLess(upper, 1.0)
+
+
+class TestAllocate(unittest.TestCase):
+    def test_spatial_weight_decays_with_floor(self):
+        self.assertGreater(spatial_weight(0), spatial_weight(100))
+        self.assertGreaterEqual(spatial_weight(10000), 0.05)
+
+    def test_remaining_share_decays(self):
+        shares = [remaining_hazard_share(7, d) for d in range(0, 15, 3)]
+        self.assertEqual(shares, sorted(shares, reverse=True))
+        self.assertAlmostEqual(shares[0], 1.0, places=6)
+
+    def test_gate_thresholds(self):
+        self.assertEqual(gate_for(0.25), "DO_NOT_REOCCUPY")
+        self.assertEqual(gate_for(0.10), "INSPECT_FIRST")
+        self.assertEqual(gate_for(0.05), "RESTRICTED")
+        self.assertEqual(gate_for(0.01), "REOCCUPY_MONITOR")
+
+    def test_schedule_respects_capacity_and_finishes(self):
+        schedule, results = sakan_allocate(DISTRICTS, 0.3, 7, crews=2,
+                                           buildings_per_crew_day=50)
+        per_day = {}
+        for s in schedule:
+            per_day[s["day"]] = per_day.get(s["day"], 0) + s["buildings_done"]
+        self.assertTrue(all(v <= 100 for v in per_day.values()))
+        self.assertTrue(all(r["done_day"] for r in results))
+
+    def test_near_fragile_first(self):
+        _, results = sakan_allocate(DISTRICTS, 0.3, 7, crews=1,
+                                    buildings_per_crew_day=50)
+        by_name = {r["name"]: r for r in results}
+        self.assertLess(by_name["Near fragile"]["done_day"],
+                        by_name["Far sturdy"]["done_day"])
+        self.assertEqual(by_name["Near fragile"]["gate"], "DO_NOT_REOCCUPY")
+
+    def test_fairness_floor_hard_guarantee(self):
+        districts = [
+            {"name": "Huge near", "distance_km": 5, "occupants": 500000,
+             "fragility": 0.85, "buildings": 5000},
+            {"name": "Remote fragile", "distance_km": 140, "occupants": 300,
+             "fragility": 0.95, "buildings": 50},
+        ]
+        _, results = sakan_allocate(districts, 0.3, 7, crews=2,
+                                    buildings_per_crew_day=50)
+        by_name = {r["name"]: r for r in results}
+        self.assertLessEqual(by_name["Remote fragile"]["start_day"], 2)
+
+    def test_fairness_floor_starts_fragile_early(self):
+        districts = [
+            {"name": "Huge sturdy", "distance_km": 5, "occupants": 100000,
+             "fragility": 0.2, "buildings": 500},
+            {"name": "Remote fragile", "distance_km": 140, "occupants": 300,
+             "fragility": 0.95, "buildings": 50},
+        ]
+        _, results = sakan_allocate(districts, 0.3, 7, crews=1,
+                                    buildings_per_crew_day=50)
+        by_name = {r["name"]: r for r in results}
+        self.assertLessEqual(by_name["Remote fragile"]["start_day"], 2)
+
+
+class TestAssess(unittest.TestCase):
+    def test_end_to_end(self):
+        payload = {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
+                   "aftershocks": AFTER, "districts": DISTRICTS, "crews": 2}
+        result = assess(payload)
+        self.assertTrue(0 < result["p_damaging"] < 1)
+        self.assertGreaterEqual(result["p_upper"], result["p_damaging"])
+        self.assertEqual(len(result["districts"]), 3)
+        json.dumps(result)  # serialisable
+
+
+if __name__ == "__main__":
+    unittest.main()
