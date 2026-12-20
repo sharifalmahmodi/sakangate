@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sakangate"
+version = "0.1.0"
+description = "Aftershock-window re-occupancy and inspection-crew gate for low-resource municipalities (offline, zero dependencies, Arabic sheet)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Sharif Ahmed Mohammed Musaed AL-MAHMODI" }]
+keywords = ["earthquake", "aftershock", "omori", "inspection", "re-occupancy", "arabic", "disaster-response"]
+
+[project.scripts]
+sakangate = "sakangate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sakangate = ["data/*.json"]

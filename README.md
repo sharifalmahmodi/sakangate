@@ -1,0 +1,139 @@
+# SakanGate — aftershock-window re-occupancy & inspection-crew gate
+
+**After a mainshock, the scarce resource is not a probability map. It is
+crew-days before the next damaging aftershock — and the decision every
+family faces tonight: sleep inside, or not?**
+
+SakanGate is an offline, zero-dependency tool for low-resource
+municipalities, civil defence and NGOs. Given a mainshock and the
+aftershocks seen so far, it estimates the probability of a damaging
+aftershock (**M≥5.5 within 150 km in the next 14 days**) at decision days
+1/3/7/14/30, converts it into a per-district re-occupancy gate
+(`DO_NOT_REOCCUPY / INSPECT_FIRST / RESTRICTED / REOCCUPY_MONITOR`), allocates
+scarce building-inspection crew-days across districts with the original
+**SAKAN** algorithm, and prints an Arabic re-occupancy sheet
+(ورقة العودة للسكن) a coordinator can read aloud or post.
+
+![Real CLI output on the Turkey 2023 day-7 example](docs/screenshots/01-cli-assess.png)
+
+## Measured results (not promises)
+
+Validated on **890 declustered M≥6.5 mainshock sequences** from the USGS
+ComCat catalog (189,343 events M≥4.5, 2000–2026), grouped 5-fold
+leave-sequence-out — every decision day of a sequence stays in one fold:
+
+| Model | AUC | AP | Brier |
+|---|---:|---:|---:|
+| **SakanGate GB stumps (shipped)** | **0.798** | 0.535 | 0.110 |
+| Logistic regression (from scratch) | 0.794 | **0.551** | **0.109** |
+| Adapted Omori–Utsu (see below) | 0.789 | 0.538 | 0.122 |
+| Plain Omori–Utsu | 0.783 | 0.510 | 0.126 |
+| Båth heuristic (mainshock magnitude) | 0.694 | — | — |
+| Climatology by decision day | 0.602 | 0.224 | 0.140 |
+
+Temporal holdout (train ≤2018, test ≥2019): AUC 0.763. Day-1 decisions are
+the most skilful (AUC 0.818, prevalence 25%); by day 30 skill falls to
+0.713 — printed per day in `docs/benchmarks.md`, not averaged away.
+Calibration is close (predicted 0.06 → realised 0.061 in the lowest bin).
+
+**Adapted known algorithm:** Omori–Utsu decay `R(t)=K/(t+c)^p` with
+empirical-Bayes shrinkage of `p` toward 1, an ETAS-lite secondary-triggering
+boost from large aftershocks already seen, and a 0.8 expectation scale.
+Measured before/after on the same held-out sequences: AUC 0.783 → 0.789,
+AP 0.510 → 0.538, Brier 0.126 → 0.122; the win is early (day 1: 0.791 →
+0.812) and it slightly loses at day 14 (0.775 → 0.769). A
+short-time-incompleteness variant was tried first, measured worse, and
+rejected — full variant table in `docs/algorithms.md`.
+
+**Original algorithm — SAKAN** (Sequenced Aftershock-window Crew Allocation
+under Nonstationary hazard), by Sharif Ahmed Mohammed Musaed AL-MAHMODI:
+day-by-day greedy allocation of crew-days by marginal protected occupants
+per building (occupants × fragility × spatial hazard kernel × remaining
+Omori hazard share), minus travel, subject to a fairness floor that starts
+every high-fragility district within two days. Backtested at day 7 on the
+145 sequences that actually produced a damaging aftershock in the next
+14 days (energy-weighted share of realised M≥5.5 events whose cell was
+inspected before the event): **SAKAN 0.550** vs past-count-first 0.472,
+nearest-first 0.396, random 0.143. The kernel term carries the measured
+win; decay/travel ablations are printed honestly in `docs/benchmarks.md`.
+
+![Measured skill by decision day](docs/screenshots/02-measured-skill.png)
+![SAKAN policy backtest](docs/screenshots/03-policy-backtest.png)
+
+## Quick start
+
+```bash
+pip install .
+sakangate assess examples/turkey-2023-day7.json          # human sheet
+sakangate assess examples/morocco-2023-day7.json --json  # machine output
+```
+
+Input is one JSON file: mainshock (magnitude, depth, days since),
+aftershocks so far (`days_after`, `magnitude`, `distance_km`, `depth_km`),
+districts (`name`, `distance_km`, `occupants`, `fragility` 0–1,
+`buildings`), crews and inspections per crew-day. See
+`docs/cli-reference.md` and `examples/` (real Turkey 2023, Morocco 2023 and
+Kermanshah 2017 sequences; district inputs there are labelled illustrative).
+
+No internet, no account, no dependencies: Python ≥3.9 standard library only.
+The model is an auditable JSON file (`src/sakangate/data/model.json`);
+every number in a report can be traced to it.
+
+## Why this exists
+
+Turkey–Syria, February 2023: 59,488–62,013 deaths, more than 30,000
+aftershocks, and 1.25 million buildings inspected within 17 days — triage
+under a decaying hazard with far too few engineers. Morocco, September
+2023: M6.8, ~2,900 deaths, fragile adobe villages. USGS publishes regional
+aftershock probabilities; ShakeCast prioritises inspections but needs a
+ShakeMap feed, a building inventory and a hosted server; OpenQuake models
+hazard and loss. Within the sources searched for this project, none ships
+an offline tool that turns the unfolding sequence into a district
+re-occupancy gate plus a crew-day schedule plus an Arabic sheet, validated
+leave-sequence-out. That combination is the claim — nothing larger.
+
+## Algorithm provenance
+
+| Component | Origin | What changed / evidence |
+|---|---|---|
+| Omori–Utsu decay, Gutenberg–Richter b-value, Båth's law | Literature (1894/1961/1944/1965) | Used as baselines and features |
+| Adapted Omori–Utsu | Literature, adapted here | p-shrinkage + secondary-triggering boost + 0.8 scale; before/after table above; STAI variant rejected with numbers |
+| Gradient-boosted stumps, logistic regression | Known methods, implemented from scratch | No ML library; auditable JSON stumps; Platt calibration on out-of-fold predictions |
+| **SAKAN allocation** | **Original, by Sharif AL-MAHMODI** | Formulation, complexity, ablation and defence explanation in `docs/algorithms.md` |
+
+## Limits — read before use
+
+- Decision support only. It never overrides a structural engineer or
+  civil-defence instructions; visibly cracked buildings stay empty whatever
+  the model says. The sheet prints this in Arabic and English.
+- ComCat under-reports small aftershocks far from networks; a national
+  catalog adapter would sharpen early decisions. Yemen has no M≥6.5
+  sequence in the training window — transfer there is a pilot claim.
+- District fragility/occupants are the operator's inputs; garbage in,
+  garbage gate out. The backtest exposure proxy is an aftershock kernel,
+  not real occupancy (disclosed in `docs/benchmarks.md`).
+- Probabilities are for M≥5.5 within 150 km in 14 days. A smaller, shallow
+  aftershock under a fragile district can still kill; the gate thresholds
+  and safety bound exist for exactly that reason.
+
+## Reproduce
+
+```bash
+python3 scripts/fetch_data.py --workdir ../sakangate-work   # USGS ComCat, public domain
+python3 scripts/train.py --workdir ../sakangate-work --export-model
+python3 -m unittest discover -s tests -v
+```
+
+Every number above comes from `scripts/train.py` → `docs/evaluation.json`.
+
+## Sustainability
+
+The core is MIT and free forever for responders. Municipalities, insurers
+and NGOs that need local-catalog calibration, fragility presets or
+integration (alert feeds, GIS export) can open an issue — calibration packs
+around the open core are how this sustains itself. No revenue, users or
+deployments are claimed today.
+
+*Built with AI assistance, disclosed plainly: the author designed the
+problem, the SAKAN algorithm and the acceptance gates; AI helped implement
+and measure. Every claim is tied to a file, test or measured table above.*
