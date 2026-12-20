@@ -1,0 +1,323 @@
+{
+  "data": {
+    "catalog_events_m45": 189343,
+    "mainshocks_m65_declustered": 890,
+    "rows": 4450,
+    "decision_days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "label": "any M>=5.5 within 150 km in next 14 days",
+    "source": "USGS ComCat via scripts/fetch_data.py, M>=4.5, 2000-2026"
+  },
+  "grouped_5fold_by_sequence": {
+    "gb_stumps": {
+      "auc": 0.7983,
+      "ap": 0.5353,
+      "brier": 0.1102,
+      "logloss": 0.3638,
+      "prevalence": 0.1733,
+      "n": 4450
+    },
+    "logistic": {
+      "auc": 0.7936,
+      "ap": 0.5508,
+      "brier": 0.1092,
+      "logloss": 0.362,
+      "prevalence": 0.1733,
+      "n": 4450
+    },
+    "climatology_by_T": {
+      "auc": 0.6016,
+      "ap": 0.2242,
+      "brier": 0.1404,
+      "logloss": 0.451,
+      "prevalence": 0.1733,
+      "n": 4450
+    },
+    "bath_heuristic_main_mag": {
+      "auc": 0.6942
+    },
+    "omori_plain": {
+      "auc": 0.7828,
+      "ap": 0.5098,
+      "brier": 0.1257,
+      "logloss": 0.5145,
+      "prevalence": 0.1733,
+      "n": 4450
+    },
+    "omori_adapted": {
+      "auc": 0.7887,
+      "ap": 0.5376,
+      "brier": 0.1219,
+      "logloss": 0.508,
+      "prevalence": 0.1733,
+      "n": 4450
+    }
+  },
+  "per_decision_day_gb": {
+    "1": {
+      "auc": 0.8181,
+      "ap": 0.6737,
+      "brier": 0.1319,
+      "logloss": 0.4225,
+      "prevalence": 0.2539,
+      "n": 890
+    },
+    "3": {
+      "auc": 0.804,
+      "ap": 0.5721,
+      "brier": 0.1282,
+      "logloss": 0.4095,
+      "prevalence": 0.2157,
+      "n": 890
+    },
+    "7": {
+      "auc": 0.798,
+      "ap": 0.5079,
+      "brier": 0.1103,
+      "logloss": 0.3612,
+      "prevalence": 0.1663,
+      "n": 890
+    },
+    "14": {
+      "auc": 0.7717,
+      "ap": 0.3885,
+      "brier": 0.0908,
+      "logloss": 0.3114,
+      "prevalence": 0.1213,
+      "n": 890
+    },
+    "30": {
+      "auc": 0.7125,
+      "ap": 0.2735,
+      "brier": 0.0899,
+      "logloss": 0.3143,
+      "prevalence": 0.109,
+      "n": 890
+    }
+  },
+  "per_decision_day_omori": {
+    "1": {
+      "plain_auc": 0.7908,
+      "adapted_auc": 0.8124
+    },
+    "3": {
+      "plain_auc": 0.7896,
+      "adapted_auc": 0.7978
+    },
+    "7": {
+      "plain_auc": 0.7822,
+      "adapted_auc": 0.7854
+    },
+    "14": {
+      "plain_auc": 0.7746,
+      "adapted_auc": 0.7688
+    },
+    "30": {
+      "plain_auc": 0.7278,
+      "adapted_auc": 0.728
+    }
+  },
+  "temporal_holdout_train_le2018_test_ge2019": {
+    "gb_stumps": {
+      "auc": 0.7629,
+      "ap": 0.4628,
+      "brier": 0.1161,
+      "logloss": 0.3832,
+      "prevalence": 0.1653,
+      "n": 1065
+    },
+    "logistic": {
+      "auc": 0.7658,
+      "ap": 0.4927,
+      "brier": 0.1122,
+      "logloss": 0.3711,
+      "prevalence": 0.1653,
+      "n": 1065
+    },
+    "omori_adapted": {
+      "auc": 0.7524,
+      "ap": 0.4699,
+      "brier": 0.1276,
+      "logloss": 0.553,
+      "prevalence": 0.1653,
+      "n": 1065
+    }
+  },
+  "ablations_grouped_auc": {
+    "full": 0.7983,
+    "no_omori": 0.8027,
+    "no_spatial": 0.7999,
+    "no_rate": 0.7984,
+    "mainshock_only": 0.7444
+  },
+  "calibration_oof": [
+    {
+      "bin": "0.0-0.1",
+      "n": 2244,
+      "mean_pred": 0.06,
+      "realised": 0.061
+    },
+    {
+      "bin": "0.1-0.2",
+      "n": 1086,
+      "mean_pred": 0.139,
+      "realised": 0.148
+    },
+    {
+      "bin": "0.2-0.3",
+      "n": 364,
+      "mean_pred": 0.242,
+      "realised": 0.206
+    },
+    {
+      "bin": "0.3-0.4",
+      "n": 233,
+      "mean_pred": 0.349,
+      "realised": 0.335
+    },
+    {
+      "bin": "0.4-0.5",
+      "n": 157,
+      "mean_pred": 0.449,
+      "realised": 0.49
+    },
+    {
+      "bin": "0.5-0.6",
+      "n": 122,
+      "mean_pred": 0.549,
+      "realised": 0.508
+    },
+    {
+      "bin": "0.6-0.7",
+      "n": 97,
+      "mean_pred": 0.647,
+      "realised": 0.639
+    },
+    {
+      "bin": "0.7-0.8",
+      "n": 89,
+      "mean_pred": 0.746,
+      "realised": 0.753
+    },
+    {
+      "bin": "0.8-0.9",
+      "n": 58,
+      "mean_pred": 0.84,
+      "realised": 0.879
+    }
+  ],
+  "safety_kappa": {
+    "kappa": 1.5,
+    "tolerance": 0.025,
+    "cleared_rows": 172,
+    "cleared_realised_rate": 0.0233,
+    "cleared_share": 0.0387,
+    "kappa_curve": [
+      {
+        "kappa": 1.0,
+        "cleared_rows": 739,
+        "cleared_realised_rate": 0.0298
+      },
+      {
+        "kappa": 1.5,
+        "cleared_rows": 172,
+        "cleared_realised_rate": 0.0233
+      },
+      {
+        "kappa": 2.0,
+        "cleared_rows": 29,
+        "cleared_realised_rate": 0.069
+      },
+      {
+        "kappa": 2.5,
+        "cleared_rows": 4,
+        "cleared_realised_rate": 0.25
+      },
+      {
+        "kappa": 3.0,
+        "cleared_rows": 1,
+        "cleared_realised_rate": 1.0
+      },
+      {
+        "kappa": 4.0,
+        "cleared_rows": 0,
+        "cleared_realised_rate": null
+      },
+      {
+        "kappa": 5.0,
+        "cleared_rows": 0,
+        "cleared_realised_rate": null
+      },
+      {
+        "kappa": 6.0,
+        "cleared_rows": 0,
+        "cleared_realised_rate": null
+      },
+      {
+        "kappa": 8.0,
+        "cleared_rows": 0,
+        "cleared_realised_rate": null
+      }
+    ]
+  },
+  "sakan_policy_backtest": {
+    "sequences_with_damaging_aftershock": 145,
+    "captured_energy_share": {
+      "sakan": 0.5496,
+      "sakan_no_decay": 0.5496,
+      "sakan_no_travel": 0.5501,
+      "sakan_no_kernel": 0.3963,
+      "nearest_first": 0.3963,
+      "past_count_first": 0.4722,
+      "random": 0.1431
+    },
+    "note": "3 cells/day, 14 days, decision at day 7; event captured only if its cell was inspected on an earlier day; weights 10^(1.5(M-5.5)). Exposure proxy is the aftershock kernel, not real occupancy - disclosed limit, see docs/benchmarks.md."
+  },
+  "named_sequences_sample": {
+    "5 km NE of Sultanda??, Turkey": {
+      "year": 2002,
+      "main_mag": 6.5,
+      "label_next14": 0
+    },
+    "59 km SSW of Abhar, Iran": {
+      "year": 2002,
+      "main_mag": 6.5,
+      "label_next14": 0
+    },
+    "13 km SSW of Bam, Iran": {
+      "year": 2003,
+      "main_mag": 6.6,
+      "label_next14": 0
+    },
+    "111 km SE of Bam, Iran": {
+      "year": 2010,
+      "main_mag": 6.7,
+      "label_next14": 0
+    },
+    "27 km NNE of Van, Turkey": {
+      "year": 2011,
+      "main_mag": 7.1,
+      "label_next14": 1
+    },
+    "79 km ESE of Kh?sh, Iran": {
+      "year": 2013,
+      "main_mag": 7.7,
+      "label_next14": 0
+    },
+    "13 km N of Do?anyol, Turkey": {
+      "year": 2020,
+      "main_mag": 6.7,
+      "label_next14": 0
+    },
+    "Al Haouz, Morocco": {
+      "year": 2023,
+      "main_mag": 6.8,
+      "label_next14": 0
+    }
+  }
+}
