@@ -1,0 +1,912 @@
+{
+ "_comment": "Real mainshock + real USGS ComCat aftershocks to day 7 (Pazarcik earthquake, Kahramanmaras earthquake sequence). District occupants/fragility/buildings are illustrative planning inputs, not measurements.",
+ "mainshock": {
+  "magnitude": 7.8,
+  "depth_km": 10.0,
+  "days_since": 7
+ },
+ "aftershocks": [
+  {
+   "days_after": 0.006,
+   "magnitude": 5.7,
+   "distance_km": 1.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.007,
+   "magnitude": 6.7,
+   "distance_km": 11.5,
+   "depth_km": 9.797
+  },
+  {
+   "days_after": 0.013,
+   "magnitude": 5.6,
+   "distance_km": 39.2,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.016,
+   "magnitude": 4.7,
+   "distance_km": 78.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.016,
+   "magnitude": 4.6,
+   "distance_km": 156.3,
+   "depth_km": 14.252
+  },
+  {
+   "days_after": 0.021,
+   "magnitude": 4.9,
+   "distance_km": 130.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.023,
+   "magnitude": 4.8,
+   "distance_km": 189.3,
+   "depth_km": 15.123
+  },
+  {
+   "days_after": 0.023,
+   "magnitude": 4.5,
+   "distance_km": 66.2,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.024,
+   "magnitude": 4.7,
+   "distance_km": 30.6,
+   "depth_km": 7.445
+  },
+  {
+   "days_after": 0.028,
+   "magnitude": 4.7,
+   "distance_km": 277.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.028,
+   "magnitude": 5.1,
+   "distance_km": 41.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.03,
+   "magnitude": 4.5,
+   "distance_km": 88.9,
+   "depth_km": 16.202
+  },
+  {
+   "days_after": 0.031,
+   "magnitude": 4.8,
+   "distance_km": 15.7,
+   "depth_km": 10.502
+  },
+  {
+   "days_after": 0.032,
+   "magnitude": 5.3,
+   "distance_km": 99.9,
+   "depth_km": 16.929
+  },
+  {
+   "days_after": 0.034,
+   "magnitude": 5.0,
+   "distance_km": 120.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.042,
+   "magnitude": 4.8,
+   "distance_km": 28.7,
+   "depth_km": 12.201
+  },
+  {
+   "days_after": 0.046,
+   "magnitude": 5.3,
+   "distance_km": 6.5,
+   "depth_km": 11.359
+  },
+  {
+   "days_after": 0.051,
+   "magnitude": 4.5,
+   "distance_km": 27.0,
+   "depth_km": 12.112
+  },
+  {
+   "days_after": 0.052,
+   "magnitude": 4.5,
+   "distance_km": 39.4,
+   "depth_km": 17.393
+  },
+  {
+   "days_after": 0.054,
+   "magnitude": 4.7,
+   "distance_km": 16.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.067,
+   "magnitude": 4.7,
+   "distance_km": 82.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.074,
+   "magnitude": 4.7,
+   "distance_km": 166.7,
+   "depth_km": 16.696
+  },
+  {
+   "days_after": 0.08,
+   "magnitude": 4.5,
+   "distance_km": 41.2,
+   "depth_km": 3.572
+  },
+  {
+   "days_after": 0.103,
+   "magnitude": 4.8,
+   "distance_km": 177.9,
+   "depth_km": 16.431
+  },
+  {
+   "days_after": 0.124,
+   "magnitude": 4.5,
+   "distance_km": 40.5,
+   "depth_km": 11.788
+  },
+  {
+   "days_after": 0.126,
+   "magnitude": 5.0,
+   "distance_km": 171.0,
+   "depth_km": 16.416
+  },
+  {
+   "days_after": 0.146,
+   "magnitude": 4.5,
+   "distance_km": 74.2,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.152,
+   "magnitude": 4.5,
+   "distance_km": 29.2,
+   "depth_km": 16.174
+  },
+  {
+   "days_after": 0.156,
+   "magnitude": 4.6,
+   "distance_km": 97.3,
+   "depth_km": 16.551
+  },
+  {
+   "days_after": 0.178,
+   "magnitude": 4.6,
+   "distance_km": 144.7,
+   "depth_km": 15.345
+  },
+  {
+   "days_after": 0.18,
+   "magnitude": 4.6,
+   "distance_km": 125.7,
+   "depth_km": 13.032
+  },
+  {
+   "days_after": 0.183,
+   "magnitude": 4.5,
+   "distance_km": 132.0,
+   "depth_km": 19.278
+  },
+  {
+   "days_after": 0.185,
+   "magnitude": 4.6,
+   "distance_km": 129.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.193,
+   "magnitude": 4.5,
+   "distance_km": 147.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.215,
+   "magnitude": 4.6,
+   "distance_km": 22.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.215,
+   "magnitude": 4.5,
+   "distance_km": 140.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.234,
+   "magnitude": 4.8,
+   "distance_km": 57.2,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.244,
+   "magnitude": 4.5,
+   "distance_km": 76.1,
+   "depth_km": 11.457
+  },
+  {
+   "days_after": 0.258,
+   "magnitude": 4.5,
+   "distance_km": 221.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.266,
+   "magnitude": 4.6,
+   "distance_km": 118.4,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.281,
+   "magnitude": 4.5,
+   "distance_km": 85.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.316,
+   "magnitude": 4.8,
+   "distance_km": 31.6,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.32,
+   "magnitude": 4.5,
+   "distance_km": 141.9,
+   "depth_km": 11.354
+  },
+  {
+   "days_after": 0.336,
+   "magnitude": 4.5,
+   "distance_km": 103.9,
+   "depth_km": 17.065
+  },
+  {
+   "days_after": 0.338,
+   "magnitude": 4.6,
+   "distance_km": 62.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.368,
+   "magnitude": 4.6,
+   "distance_km": 172.7,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.38,
+   "magnitude": 7.5,
+   "distance_km": 88.7,
+   "depth_km": 7.432
+  },
+  {
+   "days_after": 0.381,
+   "magnitude": 6.0,
+   "distance_km": 130.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.385,
+   "magnitude": 5.4,
+   "distance_km": 87.3,
+   "depth_km": 14.057
+  },
+  {
+   "days_after": 0.388,
+   "magnitude": 5.8,
+   "distance_km": 112.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.39,
+   "magnitude": 4.5,
+   "distance_km": 78.0,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.394,
+   "magnitude": 4.6,
+   "distance_km": 113.3,
+   "depth_km": 11.982
+  },
+  {
+   "days_after": 0.395,
+   "magnitude": 4.7,
+   "distance_km": 91.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.396,
+   "magnitude": 4.7,
+   "distance_km": 96.7,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.398,
+   "magnitude": 4.6,
+   "distance_km": 91.6,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.399,
+   "magnitude": 5.7,
+   "distance_km": 153.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.402,
+   "magnitude": 4.6,
+   "distance_km": 89.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.406,
+   "magnitude": 4.8,
+   "distance_km": 76.7,
+   "depth_km": 13.77
+  },
+  {
+   "days_after": 0.408,
+   "magnitude": 5.1,
+   "distance_km": 97.1,
+   "depth_km": 5.968
+  },
+  {
+   "days_after": 0.413,
+   "magnitude": 4.9,
+   "distance_km": 87.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.429,
+   "magnitude": 4.5,
+   "distance_km": 85.0,
+   "depth_km": 17.733
+  },
+  {
+   "days_after": 0.432,
+   "magnitude": 4.8,
+   "distance_km": 101.0,
+   "depth_km": 11.405
+  },
+  {
+   "days_after": 0.439,
+   "magnitude": 4.5,
+   "distance_km": 102.1,
+   "depth_km": 5.716
+  },
+  {
+   "days_after": 0.44,
+   "magnitude": 4.5,
+   "distance_km": 107.8,
+   "depth_km": 16.818
+  },
+  {
+   "days_after": 0.445,
+   "magnitude": 4.7,
+   "distance_km": 103.9,
+   "depth_km": 15.351
+  },
+  {
+   "days_after": 0.448,
+   "magnitude": 6.0,
+   "distance_km": 102.6,
+   "depth_km": 8.516
+  },
+  {
+   "days_after": 0.456,
+   "magnitude": 4.7,
+   "distance_km": 84.0,
+   "depth_km": 17.77
+  },
+  {
+   "days_after": 0.47,
+   "magnitude": 4.9,
+   "distance_km": 144.6,
+   "depth_km": 14.471
+  },
+  {
+   "days_after": 0.472,
+   "magnitude": 4.6,
+   "distance_km": 106.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.484,
+   "magnitude": 4.6,
+   "distance_km": 92.8,
+   "depth_km": 18.833
+  },
+  {
+   "days_after": 0.488,
+   "magnitude": 4.5,
+   "distance_km": 103.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.49,
+   "magnitude": 4.6,
+   "distance_km": 94.9,
+   "depth_km": 9.48
+  },
+  {
+   "days_after": 0.492,
+   "magnitude": 4.5,
+   "distance_km": 88.2,
+   "depth_km": 19.665
+  },
+  {
+   "days_after": 0.493,
+   "magnitude": 5.0,
+   "distance_km": 95.7,
+   "depth_km": 16.904
+  },
+  {
+   "days_after": 0.494,
+   "magnitude": 4.6,
+   "distance_km": 125.7,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.496,
+   "magnitude": 4.7,
+   "distance_km": 92.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.496,
+   "magnitude": 4.8,
+   "distance_km": 87.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.498,
+   "magnitude": 4.5,
+   "distance_km": 101.4,
+   "depth_km": 14.619
+  },
+  {
+   "days_after": 0.5,
+   "magnitude": 4.9,
+   "distance_km": 102.0,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.51,
+   "magnitude": 4.5,
+   "distance_km": 108.7,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.515,
+   "magnitude": 5.3,
+   "distance_km": 106.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.519,
+   "magnitude": 5.0,
+   "distance_km": 89.9,
+   "depth_km": 16.865
+  },
+  {
+   "days_after": 0.537,
+   "magnitude": 4.5,
+   "distance_km": 64.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.549,
+   "magnitude": 4.5,
+   "distance_km": 62.6,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.55,
+   "magnitude": 4.7,
+   "distance_km": 97.4,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.552,
+   "magnitude": 4.5,
+   "distance_km": 116.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.559,
+   "magnitude": 4.5,
+   "distance_km": 123.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.581,
+   "magnitude": 4.9,
+   "distance_km": 96.6,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.594,
+   "magnitude": 5.4,
+   "distance_km": 148.1,
+   "depth_km": 7.43
+  },
+  {
+   "days_after": 0.62,
+   "magnitude": 4.5,
+   "distance_km": 166.0,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.631,
+   "magnitude": 4.6,
+   "distance_km": 84.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.631,
+   "magnitude": 4.8,
+   "distance_km": 97.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.632,
+   "magnitude": 4.7,
+   "distance_km": 104.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.632,
+   "magnitude": 4.7,
+   "distance_km": 26.6,
+   "depth_km": 5.178
+  },
+  {
+   "days_after": 0.635,
+   "magnitude": 4.9,
+   "distance_km": 78.4,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.643,
+   "magnitude": 5.0,
+   "distance_km": 97.0,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.651,
+   "magnitude": 4.5,
+   "distance_km": 94.2,
+   "depth_km": 9.152
+  },
+  {
+   "days_after": 0.673,
+   "magnitude": 4.5,
+   "distance_km": 100.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.676,
+   "magnitude": 4.5,
+   "distance_km": 28.7,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.687,
+   "magnitude": 4.5,
+   "distance_km": 120.6,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.699,
+   "magnitude": 5.2,
+   "distance_km": 97.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.755,
+   "magnitude": 4.5,
+   "distance_km": 76.0,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.783,
+   "magnitude": 4.8,
+   "distance_km": 109.2,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.806,
+   "magnitude": 5.3,
+   "distance_km": 6.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.807,
+   "magnitude": 4.9,
+   "distance_km": 143.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.81,
+   "magnitude": 4.8,
+   "distance_km": 95.0,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.817,
+   "magnitude": 4.8,
+   "distance_km": 154.4,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.823,
+   "magnitude": 4.5,
+   "distance_km": 70.9,
+   "depth_km": 19.625
+  },
+  {
+   "days_after": 0.832,
+   "magnitude": 4.9,
+   "distance_km": 94.1,
+   "depth_km": 10.235
+  },
+  {
+   "days_after": 0.861,
+   "magnitude": 4.7,
+   "distance_km": 97.2,
+   "depth_km": 9.855
+  },
+  {
+   "days_after": 0.925,
+   "magnitude": 4.5,
+   "distance_km": 233.3,
+   "depth_km": 10.855
+  },
+  {
+   "days_after": 1.063,
+   "magnitude": 4.7,
+   "distance_km": 167.4,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.077,
+   "magnitude": 4.8,
+   "distance_km": 94.6,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.08,
+   "magnitude": 5.5,
+   "distance_km": 87.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.082,
+   "magnitude": 4.6,
+   "distance_km": 53.2,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.225,
+   "magnitude": 4.5,
+   "distance_km": 102.5,
+   "depth_km": 6.359
+  },
+  {
+   "days_after": 1.23,
+   "magnitude": 4.5,
+   "distance_km": 130.9,
+   "depth_km": 5.787
+  },
+  {
+   "days_after": 1.246,
+   "magnitude": 5.4,
+   "distance_km": 172.8,
+   "depth_km": 9.063
+  },
+  {
+   "days_after": 1.375,
+   "magnitude": 5.3,
+   "distance_km": 162.8,
+   "depth_km": 12.988
+  },
+  {
+   "days_after": 1.382,
+   "magnitude": 4.6,
+   "distance_km": 158.6,
+   "depth_km": 16.052
+  },
+  {
+   "days_after": 1.389,
+   "magnitude": 4.6,
+   "distance_km": 157.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.402,
+   "magnitude": 4.5,
+   "distance_km": 78.0,
+   "depth_km": 8.656
+  },
+  {
+   "days_after": 1.451,
+   "magnitude": 4.5,
+   "distance_km": 155.6,
+   "depth_km": 15.409
+  },
+  {
+   "days_after": 1.513,
+   "magnitude": 4.5,
+   "distance_km": 163.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.593,
+   "magnitude": 4.7,
+   "distance_km": 20.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.605,
+   "magnitude": 5.0,
+   "distance_km": 97.7,
+   "depth_km": 11.132
+  },
+  {
+   "days_after": 1.703,
+   "magnitude": 5.3,
+   "distance_km": 87.0,
+   "depth_km": 17.857
+  },
+  {
+   "days_after": 1.836,
+   "magnitude": 4.7,
+   "distance_km": 86.5,
+   "depth_km": 3.541
+  },
+  {
+   "days_after": 1.914,
+   "magnitude": 4.5,
+   "distance_km": 162.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 2.202,
+   "magnitude": 4.5,
+   "distance_km": 135.2,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 2.272,
+   "magnitude": 5.0,
+   "distance_km": 98.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 2.413,
+   "magnitude": 5.4,
+   "distance_km": 97.7,
+   "depth_km": 9.559
+  },
+  {
+   "days_after": 2.421,
+   "magnitude": 4.5,
+   "distance_km": 95.3,
+   "depth_km": 3.53
+  },
+  {
+   "days_after": 2.544,
+   "magnitude": 5.1,
+   "distance_km": 93.3,
+   "depth_km": 5.398
+  },
+  {
+   "days_after": 2.741,
+   "magnitude": 4.5,
+   "distance_km": 101.0,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 2.788,
+   "magnitude": 4.5,
+   "distance_km": 145.6,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 3.019,
+   "magnitude": 4.5,
+   "distance_km": 95.7,
+   "depth_km": 8.154
+  },
+  {
+   "days_after": 3.25,
+   "magnitude": 4.6,
+   "distance_km": 43.0,
+   "depth_km": 8.379
+  },
+  {
+   "days_after": 4.148,
+   "magnitude": 4.7,
+   "distance_km": 146.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 4.655,
+   "magnitude": 4.7,
+   "distance_km": 97.1,
+   "depth_km": 2.087
+  },
+  {
+   "days_after": 5.216,
+   "magnitude": 4.6,
+   "distance_km": 100.9,
+   "depth_km": 8.106
+  },
+  {
+   "days_after": 5.276,
+   "magnitude": 4.6,
+   "distance_km": 19.3,
+   "depth_km": 4.748
+  },
+  {
+   "days_after": 5.495,
+   "magnitude": 4.5,
+   "distance_km": 203.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 6.634,
+   "magnitude": 5.0,
+   "distance_km": 198.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 6.719,
+   "magnitude": 4.7,
+   "distance_km": 13.1,
+   "depth_km": 9.339
+  }
+ ],
+ "districts": [
+  {
+   "name": "Kahramanmaras centre",
+   "distance_km": 15,
+   "occupants": 120000,
+   "fragility": 0.85,
+   "buildings": 900
+  },
+  {
+   "name": "Gaziantep",
+   "distance_km": 70,
+   "occupants": 200000,
+   "fragility": 0.6,
+   "buildings": 1400
+  },
+  {
+   "name": "Hatay/Antakya",
+   "distance_km": 110,
+   "occupants": 150000,
+   "fragility": 0.8,
+   "buildings": 1100
+  },
+  {
+   "name": "Aleppo (Syria)",
+   "distance_km": 130,
+   "occupants": 180000,
+   "fragility": 0.9,
+   "buildings": 1200
+  }
+ ],
+ "crews": 6,
+ "buildings_per_crew_day": 40
+}

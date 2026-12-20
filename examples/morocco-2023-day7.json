@@ -1,0 +1,47 @@
+{
+ "_comment": "Real mainshock + real USGS ComCat aftershocks to day 7 (Al Haouz, Morocco). District occupants/fragility/buildings are illustrative planning inputs, not measurements.",
+ "mainshock": {
+  "magnitude": 6.8,
+  "depth_km": 19.0,
+  "days_since": 7
+ },
+ "aftershocks": [
+  {
+   "days_after": 0.014,
+   "magnitude": 4.9,
+   "distance_km": 4.0,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 5.321,
+   "magnitude": 4.6,
+   "distance_km": 4.6,
+   "depth_km": 8.722
+  }
+ ],
+ "districts": [
+  {
+   "name": "Al-Haouz villages",
+   "distance_km": 20,
+   "occupants": 40000,
+   "fragility": 0.95,
+   "buildings": 700
+  },
+  {
+   "name": "Taroudant",
+   "distance_km": 60,
+   "occupants": 60000,
+   "fragility": 0.7,
+   "buildings": 800
+  },
+  {
+   "name": "Marrakech medina",
+   "distance_km": 72,
+   "occupants": 150000,
+   "fragility": 0.65,
+   "buildings": 1000
+  }
+ ],
+ "crews": 6,
+ "buildings_per_crew_day": 40
+}

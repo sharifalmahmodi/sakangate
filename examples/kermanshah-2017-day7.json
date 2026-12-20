@@ -1,0 +1,137 @@
+{
+ "_comment": "Real mainshock + real USGS ComCat aftershocks to day 7 (29 km S of ?alabja, Iraq). District occupants/fragility/buildings are illustrative planning inputs, not measurements.",
+ "mainshock": {
+  "magnitude": 7.3,
+  "depth_km": 19.0,
+  "days_since": 7
+ },
+ "aftershocks": [
+  {
+   "days_after": 0.008,
+   "magnitude": 5.3,
+   "distance_km": 33.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.135,
+   "magnitude": 4.5,
+   "distance_km": 48.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.175,
+   "magnitude": 4.6,
+   "distance_km": 45.7,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.252,
+   "magnitude": 4.7,
+   "distance_km": 41.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.423,
+   "magnitude": 4.9,
+   "distance_km": 56.8,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.429,
+   "magnitude": 4.5,
+   "distance_km": 58.0,
+   "depth_km": 9.83
+  },
+  {
+   "days_after": 0.591,
+   "magnitude": 4.6,
+   "distance_km": 51.8,
+   "depth_km": 10.53
+  },
+  {
+   "days_after": 0.626,
+   "magnitude": 4.9,
+   "distance_km": 65.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.684,
+   "magnitude": 4.8,
+   "distance_km": 106.7,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.788,
+   "magnitude": 4.7,
+   "distance_km": 70.5,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.822,
+   "magnitude": 4.5,
+   "distance_km": 13.9,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.863,
+   "magnitude": 4.7,
+   "distance_km": 74.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 0.885,
+   "magnitude": 4.6,
+   "distance_km": 218.1,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.285,
+   "magnitude": 4.5,
+   "distance_km": 53.6,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 1.424,
+   "magnitude": 4.5,
+   "distance_km": 197.3,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 4.823,
+   "magnitude": 4.5,
+   "distance_km": 58.7,
+   "depth_km": 10.0
+  },
+  {
+   "days_after": 5.412,
+   "magnitude": 4.7,
+   "distance_km": 56.7,
+   "depth_km": 10.0
+  }
+ ],
+ "districts": [
+  {
+   "name": "Sarpol-e Zahab",
+   "distance_km": 25,
+   "occupants": 45000,
+   "fragility": 0.85,
+   "buildings": 600
+  },
+  {
+   "name": "Kermanshah city",
+   "distance_km": 90,
+   "occupants": 200000,
+   "fragility": 0.55,
+   "buildings": 1300
+  },
+  {
+   "name": "Halabja (Iraq)",
+   "distance_km": 55,
+   "occupants": 50000,
+   "fragility": 0.75,
+   "buildings": 650
+  }
+ ],
+ "crews": 6,
+ "buildings_per_crew_day": 40
+}
