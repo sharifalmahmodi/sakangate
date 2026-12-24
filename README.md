@@ -75,6 +75,21 @@ districts (`name`, `distance_km`, `occupants`, `fragility` 0–1,
 `docs/cli-reference.md` and `examples/` (real Turkey 2023, Morocco 2023 and
 Kermanshah 2017 sequences; district inputs there are labelled illustrative).
 
+**Catalog contract (0.2.0):** the model was trained on M≥4.5 events within
+300 km of the mainshock, and `derive()` now enforces exactly that contract
+at runtime — feed any wider or deeper catalog extract and far/small events
+are excluded, counted (`dropped_far` / `dropped_small`) and reported, never
+silently counted. This was measured, not assumed: on 4,450 real judgements
+(890 sequences × decision days 1/3/7/14/30), feeding a ≤1000 km extract
+straight into 0.1.0 flipped the reference district's gate in **20.7%** of
+judgements — 0.72% of them dangerous downgrades — with mean |Δp_upper|
+0.035; after the fix the wide extract is exactly invariant (max Δ = 0.0).
+Protocol and numbers: `scripts/catalog_extract_benchmark.py` →
+`docs/catalog-extract.json`. The M≥4.5 floor is contract parity (not
+measurable from the M≥4.5 training catalog, declared as such).
+
+![Catalog-extract invariance benchmark, real output](docs/screenshots/04-catalog-extract.png)
+
 No internet, no account, no dependencies: Python ≥3.9 standard library only.
 The model is an auditable JSON file (`src/sakangate/data/model.json`);
 every number in a report can be traced to it.
