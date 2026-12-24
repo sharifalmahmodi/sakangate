@@ -90,6 +90,31 @@ measurable from the M≥4.5 training catalog, declared as such).
 
 ![Catalog-extract invariance benchmark, real output](docs/screenshots/04-catalog-extract.png)
 
+**Identity contract (0.3.0):** exact-duplicate aftershock records —
+identical `(days_after, magnitude, distance_km, depth_km)` tuples, as
+produced by merging catalog extracts from two agencies or re-appending
+an updated extract — are counted once, not twice, and reported as
+`dropped_duplicates`. Duplicates are in-contract, so the 0.2.0 filter
+could not catch them. Measured on the same 4,450 real judgements
+(extract concatenated with itself): 0.2.0 flipped the reference
+district's gate in **19.8%** of judgements — 0.36% dangerous
+downgrades, the rest upgrades keeping families out on double-counted
+evidence — with mean |Δp_upper| 0.050; duplicating only the M≥5.5
+records still flipped 5.9%. After the fix the doubled extract is
+exactly invariant (max Δ = 0.0), and a guardrail check found **zero**
+natural exact-tuple collisions among 102,334 distinct real events
+(full precision and at example rounding), so dedupe deletes no real
+event. Same identity gap on the district side: two districts sharing
+a name used to collapse into one merged crew-schedule line; 0.3.0
+refuses duplicate district names by name (CLI exit 2). Near-duplicates
+(same event, slightly different magnitude/location from another
+agency) are deliberately **not** merged — fuzzy matching could delete
+real distinct events; that deduplication remains the operator's job,
+declared here rather than hidden. Protocol and numbers:
+`scripts/duplicate_identity_benchmark.py` → `docs/duplicate-identity.json`.
+
+![Duplicate-identity invariance benchmark, real output](docs/screenshots/05-duplicate-identity.png)
+
 No internet, no account, no dependencies: Python ≥3.9 standard library only.
 The model is an auditable JSON file (`src/sakangate/data/model.json`);
 every number in a report can be traced to it.

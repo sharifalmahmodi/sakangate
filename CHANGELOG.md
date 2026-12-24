@@ -4,6 +4,27 @@ All notable changes to SakanGate. Semantic versioning; the model JSON and
 gate thresholds are part of the public behaviour and only change in minor
 releases with the evaluation re-run and printed.
 
+## [0.3.0] - 2026-12-24
+- Identity contract: derive() now counts exact-duplicate aftershock
+  records (identical days_after/magnitude/distance_km/depth_km tuples,
+  as produced by merging two agency extracts) once, not twice; dropped
+  duplicates are counted in extras/assess output and printed on the
+  sheet. Measured on 4,450 real judgements (890 declustered sequences x
+  days 1/3/7/14/30, contract extract concatenated with itself, reference
+  district fragility 0.8 at 20 km): 0.2.0 gate flips 19.8%, dangerous
+  downgrades 0.36%, mean |dp_upper| 0.0502 (p95 0.1552, max 0.2924);
+  duplicating only M>=5.5 records flipped 5.9%. After: exact invariance
+  (max dp = 0.0); guardrail found zero natural exact-tuple collisions
+  among 102,334 distinct real events at full precision and at example
+  rounding. Near-duplicates are deliberately not merged (declared
+  limit). Duplicate district names, which silently collapsed into one
+  merged crew-schedule line, are now refused with a named ValueError
+  (CLI exit 2). Valid inputs are bit-identical (examples unchanged
+  except the new dropped_duplicates: 0 field); model, thresholds and
+  headline evaluation unchanged.
+  scripts/duplicate_identity_benchmark.py + docs/duplicate-identity.json;
+  7 new tests (25 total).
+
 ## [0.2.0] - 2026-12-24
 - Catalog-extract invariance: derive() now enforces the training catalog
   contract (M>=4.5 within 300 km) at runtime. In 0.1.0 only the time
