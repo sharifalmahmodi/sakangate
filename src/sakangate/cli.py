@@ -28,6 +28,8 @@ def assess(payload, use_safety=True):
                       "days_since": days},
         "p_damaging": p, "p_upper": p_upper,
         "n_aftershocks": extras["n_aftershocks"], "n55": extras["n55"],
+        "dropped_far": extras["dropped_far"],
+        "dropped_small": extras["dropped_small"],
         "max_aft": extras["max_aft"],
         "expected_damaging_plain": extras["expected_damaging_plain"],
         "expected_damaging_adapted": extras["expected_damaging_adapted"],

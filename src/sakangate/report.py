@@ -14,6 +14,12 @@ def render(result):
                  f"{result['p_damaging']:.1%}  (safety upper bound {result['p_upper']:.1%})")
     lines.append(f"Omori-Utsu adapted expectation: {result['expected_damaging_adapted']:.2f} events "
                  f"(plain Omori {result['expected_damaging_plain']:.2f}); decay p={result['omori_p']:.2f}")
+    dropped = result.get("dropped_far", 0) + result.get("dropped_small", 0)
+    if dropped:
+        lines.append(f"Catalog contract (M>=4.5 within 300 km, as trained): "
+                     f"{result.get('dropped_far', 0)} far + "
+                     f"{result.get('dropped_small', 0)} small events in the "
+                     f"input were excluded, not counted.")
     lines.append("")
     lines.append("Districts (gate uses safety upper bound x fragility x distance weight):")
     for d in sorted(result["districts"], key=lambda s: -s["risk"]):
