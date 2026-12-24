@@ -11,6 +11,11 @@ sakangate assess INPUT.json [--json] [--no-safety]
 - Default output: human sheet — probability, safety upper bound, Omori
   expectations, per-district gate and completion day, day-by-day crew
   schedule, Arabic re-occupancy sheet, safety disclaimer.
+- Aftershocks outside the training catalog contract (magnitude < 4.5 or
+  `distance_km` > 300) are excluded before feature derivation, counted as
+  `dropped_small` / `dropped_far` in the result, and printed on the sheet
+  when non-zero (0.2.0; measured in `docs/catalog-extract.json`). A
+  missing `distance_km` keeps the declared 75 km default.
 - `--json`: full machine-readable result including the 21 features.
 - `--no-safety`: gate on the raw probability instead of the κ-inflated
   upper bound. For analysis; not recommended for public announcements.

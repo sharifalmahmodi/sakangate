@@ -68,9 +68,21 @@ occupancy or fragility — with real district data the occupants/fragility
 terms activate. Capture is a proxy for "inspected before the damaging
 event", not lives saved; no such claim is made.
 
+## Catalog-extract invariance (0.2.0)
+Training features use M≥4.5 events within 300 km; 0.1.0 enforced only the
+time window at runtime. Feeding a ≤1000 km extract instead flipped the
+reference district's gate (fragility 0.8, 20 km) in 20.7% of 4,450 real
+judgements (890 sequences × days 1/3/7/14/30), 0.72% dangerous
+downgrades, mean |Δp_upper| 0.0353. 0.2.0 enforces the contract inside
+`derive()` (dropped events counted and reported): wide extracts are now
+exactly invariant (max Δp = 0.0), contract inputs bit-identical.
+Reproduce: `scripts/catalog_extract_benchmark.py` → `docs/catalog-extract.json`.
+
 ## What would break these numbers
-- A national catalog with lower completeness magnitude changes count
-  features; recalibrate before trusting probabilities.
+- A national catalog with lower completeness magnitude is now filtered to
+  the M≥4.5 contract before counting (0.2.0); a catalog that is
+  *incomplete* at M≥4.5 still biases count features down — recalibrate
+  before trusting probabilities there.
 - Offshore/subduction sequences dominate the training set; shallow crustal
   sequences under fragile housing (the Arab-world case) are a minority —
   per-region slices are future work, stated plainly.
