@@ -78,6 +78,22 @@ downgrades, mean |Δp_upper| 0.0353. 0.2.0 enforces the contract inside
 exactly invariant (max Δp = 0.0), contract inputs bit-identical.
 Reproduce: `scripts/catalog_extract_benchmark.py` → `docs/catalog-extract.json`.
 
+## Duplicate-identity invariance (0.3.0)
+Exact-duplicate aftershock records (merged agency extracts) are
+in-contract, so the 0.2.0 filter could not catch them being counted
+twice. On the same 4,450 real judgements, concatenating the contract
+extract with itself flipped the reference district's gate in 19.8% of
+judgements under 0.2.0 (0.36% dangerous downgrades, rest upgrades),
+mean |Δp_upper| 0.0502; duplicating only M≥5.5 records flipped 5.9%.
+0.3.0 counts exact duplicates once (`dropped_duplicates` reported):
+doubled extracts are now exactly invariant (max Δp = 0.0), and zero
+natural exact-tuple collisions exist among 102,334 distinct real
+events (full precision and example rounding), so no real event is
+deleted. Near-duplicates are not merged — declared limit. Duplicate
+district names are refused by name instead of collapsing into one
+schedule line. Reproduce: `scripts/duplicate_identity_benchmark.py` →
+`docs/duplicate-identity.json`.
+
 ## What would break these numbers
 - A national catalog with lower completeness magnitude is now filtered to
   the M≥4.5 contract before counting (0.2.0); a catalog that is
