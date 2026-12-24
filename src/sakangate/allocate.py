@@ -68,7 +68,20 @@ def sakan_allocate(districts, p_damaging, days_since, crews=3,
     (0..1), buildings. Returns (schedule, district_results) where schedule is
     a list of {day, district, buildings_done} and district_results carry the
     gate, risk and completion day per district.
+
+    District names must be unique (0.3.0): the name is the district's
+    identity on the printed sheet and in the crew schedule, and before
+    0.3.0 two districts sharing a name silently collapsed into one
+    merged schedule line with summed buildings. Duplicates are refused
+    with a named ValueError — rename one (e.g. add its municipality).
     """
+    names = [d["name"] for d in districts]
+    duplicates = sorted({n for n in names if names.count(n) > 1})
+    if duplicates:
+        raise ValueError(
+            "duplicate district name(s): " + ", ".join(repr(n) for n in duplicates)
+            + " — district names must be unique; rename one (e.g. add its "
+              "municipality) so crews cannot confuse the two districts")
     state = []
     for d in districts:
         w = spatial_weight(d["distance_km"])

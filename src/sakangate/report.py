@@ -20,6 +20,10 @@ def render(result):
                      f"{result.get('dropped_far', 0)} far + "
                      f"{result.get('dropped_small', 0)} small events in the "
                      f"input were excluded, not counted.")
+    if result.get("dropped_duplicates", 0):
+        lines.append(f"Identity contract: {result['dropped_duplicates']} "
+                     f"exact-duplicate aftershock record(s) in the input "
+                     f"were counted once, not twice (merged extracts?).")
     lines.append("")
     lines.append("Districts (gate uses safety upper bound x fragility x distance weight):")
     for d in sorted(result["districts"], key=lambda s: -s["risk"]):

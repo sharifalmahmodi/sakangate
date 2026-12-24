@@ -30,6 +30,7 @@ def assess(payload, use_safety=True):
         "n_aftershocks": extras["n_aftershocks"], "n55": extras["n55"],
         "dropped_far": extras["dropped_far"],
         "dropped_small": extras["dropped_small"],
+        "dropped_duplicates": extras["dropped_duplicates"],
         "max_aft": extras["max_aft"],
         "expected_damaging_plain": extras["expected_damaging_plain"],
         "expected_damaging_adapted": extras["expected_damaging_adapted"],
@@ -51,7 +52,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     with open(args.input, encoding="utf-8") as fh:
         payload = json.load(fh)
-    result = assess(payload, use_safety=not args.no_safety)
+    try:
+        result = assess(payload, use_safety=not args.no_safety)
+    except ValueError as exc:
+        print(f"sakangate: refusing input: {exc}", file=sys.stderr)
+        return 2
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

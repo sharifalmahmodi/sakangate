@@ -40,6 +40,15 @@ RADIUS_KM = 150.0
 # dangerous downgrades (docs/catalog-extract.json).
 CONTRACT_RADIUS_KM = 300.0
 CONTRACT_MIN_MAG = 4.5
+# Identity contract (0.3.0): exact-duplicate aftershock records — the
+# same (days_after, magnitude, distance_km, depth_km) tuple supplied
+# twice, as happens when catalog extracts from two agencies are merged
+# or an updated extract is re-appended — are counted once, not twice.
+# Duplicates are in-contract (M>=4.5, <=300 km), so the 0.2.0 contract
+# filter cannot catch them; measured effect in docs/duplicate-identity.json.
+# Near-duplicates (same event, slightly different magnitude/location
+# from another agency) are NOT merged: fuzzy matching could delete real
+# distinct events, so that remains the operator's deduplication job.
 
 
 def _omori_fit(times, horizon_start, horizon_end):
@@ -82,7 +91,8 @@ def _b_value(mags, m_min):
     return min(1.4, max(0.6, b))
 
 
-def derive(main_mag, main_depth, days_since, aftershocks, enforce_contract=True):
+def derive(main_mag, main_depth, days_since, aftershocks, enforce_contract=True,
+           dedupe=True):
     """aftershocks: iterable of dicts with days_after/magnitude/distance_km/depth_km.
 
     Only events with 0 < days_after <= days_since are used, so a caller can
@@ -90,14 +100,18 @@ def derive(main_mag, main_depth, days_since, aftershocks, enforce_contract=True)
     enforce_contract (default, 0.2.0) the training catalog contract is also
     applied — magnitude >= 4.5 and distance_km <= 300 (a missing distance
     keeps the declared 75 km default) — so the result is invariant to how
-    wide or deep the caller's catalog extract is. Dropped counts are
-    reported in extras. enforce_contract=False reproduces 0.1.0 exactly and
-    exists only so scripts/catalog_extract_benchmark.py can re-measure the
-    old behaviour; do not use it for decisions.
+    wide or deep the caller's catalog extract is. With dedupe (default,
+    0.3.0) exact-duplicate records — identical (days_after, magnitude,
+    distance_km, depth_km) tuples, declared defaults applied — are then
+    counted once, so merging two identical agency extracts cannot
+    double-count every event. Dropped counts are reported in extras.
+    enforce_contract=False reproduces 0.1.0 and dedupe=False reproduces
+    0.2.0; both exist only so the benchmark scripts can re-measure the
+    old behaviour — do not use them for decisions.
     """
     T = max(float(days_since), 0.05)
     timed = [a for a in aftershocks if 0 < float(a["days_after"]) <= T]
-    dropped_far = dropped_small = 0
+    dropped_far = dropped_small = dropped_duplicates = 0
     if enforce_contract:
         ev = []
         for a in timed:
@@ -109,6 +123,19 @@ def derive(main_mag, main_depth, days_since, aftershocks, enforce_contract=True)
                 ev.append(a)
     else:
         ev = timed
+    if dedupe:
+        seen = set()
+        unique = []
+        for a in ev:
+            key = (float(a["days_after"]), float(a["magnitude"]),
+                   float(a.get("distance_km", 75.0)),
+                   float(a.get("depth_km", 10.0)))
+            if key in seen:
+                dropped_duplicates += 1
+            else:
+                seen.add(key)
+                unique.append(a)
+        ev = unique
     mags = [float(a["magnitude"]) for a in ev]
     dists = [float(a.get("distance_km", 75.0)) for a in ev]
     n45 = sum(1 for m in mags if m >= 4.5)
@@ -176,6 +203,7 @@ def derive(main_mag, main_depth, days_since, aftershocks, enforce_contract=True)
     extras = {
         "n_aftershocks": len(ev), "n45": n45, "n50": n50, "n55": n55,
         "dropped_far": dropped_far, "dropped_small": dropped_small,
+        "dropped_duplicates": dropped_duplicates,
         "max_aft": max_aft, "expected_damaging_plain": exp_plain,
         "expected_damaging_adapted": exp_adapted,
         "p_omori_plain": 1.0 - math.exp(-exp_plain),
