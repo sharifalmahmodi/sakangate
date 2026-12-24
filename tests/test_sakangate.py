@@ -38,6 +38,37 @@ class TestFeatures(unittest.TestCase):
         self.assertEqual(extras["n_aftershocks"], 0)
         self.assertTrue(all(math.isfinite(v) for v in feats.values()))
 
+    def test_wide_extract_invariant(self):
+        # 0.2.0: events beyond the 300 km training contract must not move
+        # any feature, and must be counted as dropped, not silently used.
+        wide = AFTER + [
+            {"days_after": 1.0, "magnitude": 6.9, "distance_km": 850, "depth_km": 10},
+            {"days_after": 2.0, "magnitude": 5.8, "distance_km": 301, "depth_km": 10},
+        ]
+        f1, _ = derive(7.8, 10, 7, AFTER)
+        f2, extras = derive(7.8, 10, 7, wide)
+        self.assertEqual(f1, f2)
+        self.assertEqual(extras["dropped_far"], 2)
+        self.assertEqual(extras["dropped_small"], 0)
+
+    def test_small_events_invariant(self):
+        # A local M>=2.5 catalog must not inflate rates vs the M>=4.5
+        # training contract.
+        deep = AFTER + [{"days_after": 0.5 + i * 0.1, "magnitude": 3.1,
+                         "distance_km": 15, "depth_km": 8} for i in range(30)]
+        f1, _ = derive(7.8, 10, 7, AFTER)
+        f2, extras = derive(7.8, 10, 7, deep)
+        self.assertEqual(f1, f2)
+        self.assertEqual(extras["dropped_small"], 30)
+
+    def test_unenforced_reproduces_0_1_0(self):
+        wide = AFTER + [{"days_after": 1.0, "magnitude": 6.9,
+                         "distance_km": 850, "depth_km": 10}]
+        f_old, extras = derive(7.8, 10, 7, wide, enforce_contract=False)
+        f_new, _ = derive(7.8, 10, 7, wide)
+        self.assertNotEqual(f_old, f_new)
+        self.assertEqual(extras["dropped_far"], 0)
+
     def test_more_aftershocks_raise_expectation(self):
         _, quiet = derive(7.0, 10, 7, AFTER[:2])
         _, busy = derive(7.0, 10, 7, AFTER)
