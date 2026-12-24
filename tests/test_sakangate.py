@@ -7,7 +7,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from sakangate.allocate import (gate_for, remaining_hazard_share,
                                 sakan_allocate, spatial_weight)
-from sakangate.cli import assess
+from sakangate.cli import assess, main as cli_main
 from sakangate.features import FEATURES, derive
 from sakangate.model import load_model, predict_proba, safety_upper
 
@@ -68,6 +68,40 @@ class TestFeatures(unittest.TestCase):
         f_new, _ = derive(7.8, 10, 7, wide)
         self.assertNotEqual(f_old, f_new)
         self.assertEqual(extras["dropped_far"], 0)
+
+    def test_exact_duplicates_counted_once(self):
+        # 0.3.0: merging two identical agency extracts must not
+        # double-count every event (measured gate flips in 19.8% of
+        # 4,450 real judgements before the fix).
+        f1, _ = derive(7.8, 10, 7, AFTER)
+        f2, extras = derive(7.8, 10, 7, AFTER + [dict(a) for a in AFTER])
+        self.assertEqual(f1, f2)
+        self.assertEqual(extras["dropped_duplicates"], len(AFTER))
+        self.assertEqual(extras["n_aftershocks"], len(AFTER))
+
+    def test_large_event_duplicates_counted_once(self):
+        large = [dict(a) for a in AFTER if a["magnitude"] >= 5.5]
+        f1, _ = derive(7.8, 10, 7, AFTER)
+        f2, extras = derive(7.8, 10, 7, AFTER + large)
+        self.assertEqual(f1, f2)
+        self.assertEqual(extras["dropped_duplicates"], len(large))
+
+    def test_near_duplicates_not_merged(self):
+        # Same event with a slightly different magnitude is NOT merged:
+        # fuzzy matching could delete real distinct events (declared
+        # limit). Both records count, and nothing is dropped.
+        near = [dict(AFTER[0], magnitude=AFTER[0]["magnitude"] + 0.1)]
+        _, extras = derive(7.8, 10, 7, AFTER + near)
+        self.assertEqual(extras["dropped_duplicates"], 0)
+        self.assertEqual(extras["n_aftershocks"], len(AFTER) + 1)
+
+    def test_no_dedupe_reproduces_0_2_0(self):
+        f_old, extras = derive(7.8, 10, 7, AFTER + [dict(a) for a in AFTER],
+                               dedupe=False)
+        f_new, _ = derive(7.8, 10, 7, AFTER)
+        self.assertNotEqual(f_old, f_new)
+        self.assertEqual(extras["dropped_duplicates"], 0)
+        self.assertEqual(extras["n_aftershocks"], 2 * len(AFTER))
 
     def test_more_aftershocks_raise_expectation(self):
         _, quiet = derive(7.0, 10, 7, AFTER[:2])
@@ -155,6 +189,20 @@ class TestAllocate(unittest.TestCase):
         self.assertLessEqual(by_name["Remote fragile"]["start_day"], 2)
 
 
+    def test_duplicate_district_names_refused(self):
+        # 0.3.0: two districts sharing a name used to collapse into one
+        # merged schedule line; now refused by name.
+        districts = [
+            {"name": "Centre", "distance_km": 10, "occupants": 5000,
+             "fragility": 0.9, "buildings": 100},
+            {"name": "Centre", "distance_km": 60, "occupants": 3000,
+             "fragility": 0.85, "buildings": 100},
+        ]
+        with self.assertRaises(ValueError) as ctx:
+            sakan_allocate(districts, 0.3, 7)
+        self.assertIn("'Centre'", str(ctx.exception))
+
+
 class TestAssess(unittest.TestCase):
     def test_end_to_end(self):
         payload = {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
@@ -163,7 +211,30 @@ class TestAssess(unittest.TestCase):
         self.assertTrue(0 < result["p_damaging"] < 1)
         self.assertGreaterEqual(result["p_upper"], result["p_damaging"])
         self.assertEqual(len(result["districts"]), 3)
+        self.assertEqual(result["dropped_duplicates"], 0)
         json.dumps(result)  # serialisable
+
+    def test_assess_reports_dropped_duplicates(self):
+        payload = {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
+                   "aftershocks": AFTER + [dict(a) for a in AFTER],
+                   "districts": DISTRICTS, "crews": 2}
+        result = assess(payload)
+        self.assertEqual(result["dropped_duplicates"], len(AFTER))
+        self.assertEqual(result["n_aftershocks"], len(AFTER))
+
+    def test_cli_refuses_duplicate_district_names(self):
+        import tempfile
+        payload = {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
+                   "aftershocks": AFTER,
+                   "districts": [DISTRICTS[0], dict(DISTRICTS[1], name=DISTRICTS[0]["name"])],
+                   "crews": 2}
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump(payload, fh)
+            path = fh.name
+        try:
+            self.assertEqual(cli_main(["assess", path]), 2)
+        finally:
+            os.unlink(path)
 
 
 if __name__ == "__main__":
