@@ -4,6 +4,24 @@ All notable changes to SakanGate. Semantic versioning; the model JSON and
 gate thresholds are part of the public behaviour and only change in minor
 releases with the evaluation re-run and printed.
 
+## [0.4.0] - 2026-12-25
+- Artifact contract: model.json is validated whole on load (and when a
+  model dict is passed to predict_proba/safety_upper) and refused by field
+  name; embedded sha256 catches schema-valid-but-wrong values. Before,
+  nothing was validated and a missing safety_kappa silently defaulted to
+  1.0, removing the safety inflation. Measured on the real Turkey 2023
+  day-7 example (clean p_upper 0.5926, reference district DO_NOT_REOCCUPY)
+  with 26 one-field mutations, legacy = labelled 0.3.0 reproduction:
+  23/26 silently scored, 9 harmful (p_upper drop >=0.1 or gate downgrade;
+  init=-20 -> 0.0000 REOCCUPY_MONITOR, kappa=0.5 -> 0.3265, kappa NaN ->
+  NaN gate REOCCUPY_MONITOR), 3 unnamed crashes. After: 26/26 refused
+  (schema 23, sha256 3; neither claimed to do the other's job). Sheet now
+  carries the model fingerprint and a valid-for date (or an explicit
+  "date not supplied" warning); CLI exit 3 on a refused artifact. Clean
+  example p/p_upper identical; headline LOSO unchanged, not re-run.
+  scripts/artifact_integrity_benchmark.py + docs/artifact-integrity.json;
+  6 new tests (31 total).
+
 ## [0.3.0] - 2026-12-24
 - Identity contract: derive() now counts exact-duplicate aftershock
   records (identical days_after/magnitude/distance_km/depth_km tuples,

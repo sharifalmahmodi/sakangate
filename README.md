@@ -115,6 +115,26 @@ declared here rather than hidden. Protocol and numbers:
 
 ![Duplicate-identity invariance benchmark, real output](docs/screenshots/05-duplicate-identity.png)
 
+**Artifact contract (0.4.0):** the shipped `model.json` is now validated
+whole on load and refused by field name if malformed, with an embedded
+sha256 for schema-valid-but-wrong values. Before, nothing was validated
+and a missing `safety_kappa` silently defaulted to 1.0 — removing the
+safety inflation without a word. Measured on the real Turkey 2023 day-7
+example (clean safety upper bound 59.3%) with 26 one-field mutations of
+the artifact: the old loader silently scored **23/26**, 9 of them harmful
+(`init=-20` → upper bound 0.0% and a REOCCUPY gate; `safety_kappa=0.5` →
+32.7%; NaN kappa → NaN probability and a REOCCUPY gate), and crashed
+unnamed on 3. Now **26/26 are refused** (schema 23, sha256 3 — neither
+claimed to do the other's job), the printed sheet carries the model
+fingerprint and a valid-for date (or an explicit "date not supplied"
+warning), and the CLI exits 3 on a refused artifact. Clean-example
+probabilities are identical; headline validation unchanged, not re-run.
+Protocol: `scripts/artifact_integrity_benchmark.py` →
+`docs/artifact-integrity.json`.
+
+![Artifact-integrity benchmark, real output](docs/screenshots/06-artifact-integrity.png)
+
+
 No internet, no account, no dependencies: Python ≥3.9 standard library only.
 The model is an auditable JSON file (`src/sakangate/data/model.json`);
 every number in a report can be traced to it.
