@@ -12,6 +12,15 @@ def render(result):
                  f"(M>=5.5: {result['n55']}, largest M{result['max_aft']})")
     lines.append(f"P(damaging aftershock M>=5.5 within 150 km, next 14 days) = "
                  f"{result['p_damaging']:.1%}  (safety upper bound {result['p_upper']:.1%})")
+    if result.get("model_fingerprint"):
+        lines.append(f"Model fingerprint: {result['model_fingerprint']} "
+                     f"(sha256 of shipped artifact, 0.4.0)")
+    if result.get("sheet_valid_for"):
+        lines.append(f"Sheet valid for: {result['sheet_valid_for']} "
+                     f"(assessed day only; re-run tomorrow)")
+    else:
+        lines.append("Sheet valid for: date not supplied - valid only for the "
+                     "assessed day; do not post a stale sheet.")
     lines.append(f"Omori-Utsu adapted expectation: {result['expected_damaging_adapted']:.2f} events "
                  f"(plain Omori {result['expected_damaging_plain']:.2f}); decay p={result['omori_p']:.2f}")
     dropped = result.get("dropped_far", 0) + result.get("dropped_small", 0)

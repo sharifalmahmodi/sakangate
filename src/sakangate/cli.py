@@ -5,7 +5,7 @@ import sys
 
 from .allocate import sakan_allocate
 from .features import derive
-from .model import load_model, predict_proba, safety_upper
+from .model import ModelContractError, load_model, model_fingerprint, predict_proba, safety_upper
 from .report import render
 
 
@@ -35,6 +35,8 @@ def assess(payload, use_safety=True):
         "expected_damaging_plain": extras["expected_damaging_plain"],
         "expected_damaging_adapted": extras["expected_damaging_adapted"],
         "omori_p": extras["omori_p"],
+        "model_fingerprint": model_fingerprint(model),
+        "sheet_valid_for": payload.get("date"),
         "features": feats,
         "districts": district_results,
         "schedule": schedule,
@@ -54,6 +56,9 @@ def main(argv=None):
         payload = json.load(fh)
     try:
         result = assess(payload, use_safety=not args.no_safety)
+    except ModelContractError as exc:
+        print(f"sakangate: refusing model artifact: {exc}", file=sys.stderr)
+        return 3
     except ValueError as exc:
         print(f"sakangate: refusing input: {exc}", file=sys.stderr)
         return 2
