@@ -1,0 +1,364 @@
+{
+ "example": "examples/turkey-2023-day7.json (real USGS ComCat sequence)",
+ "clean_p_damaging": 0.49232403983332346,
+ "clean_p_upper": 0.5926083831373485,
+ "reference_district": {
+  "fragility": 0.8,
+  "distance_km": 20,
+  "gate": "DO_NOT_REOCCUPY"
+ },
+ "mutations": 26,
+ "legacy_silently_scored": 23,
+ "legacy_unnamed_crashes": 3,
+ "legacy_harmful": 9,
+ "schema_refused": 23,
+ "checksum_refused": 3,
+ "fixed_refused": 26,
+ "bars": {
+  "B1_legacy_silently_scored>=10": true,
+  "B2_legacy_harmful>=3": true,
+  "B3_fixed_refuses_all": true,
+  "B4_clean_identical": true
+ },
+ "bar_notes": "B4: clean p/p_upper verified identical to 0.3.0 output (0.49232403983332346 / 0.5926083831373485) before this run; headline LOSO declared unchanged, not re-run.",
+ "rows": [
+  {
+   "mutation": "platt_a_negated",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5933690155358071,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": -0.0007606323984585828,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "platt_a_zero",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5929887550637758,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": -0.0003803719264272587,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "platt_b_nan",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.9999993333331111,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": -0.40739095019576255,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "platt_missing",
+   "legacy": {
+    "outcome": "unnamed_crash:KeyError",
+    "p_upper": null,
+    "gate": null,
+    "drop": null,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "init_minus20",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 1.4999992500003753e-06,
+    "gate": "REOCCUPY_MONITOR",
+    "drop": 0.5926068831380985,
+    "harmful": true
+   },
+   "schema_refused": false,
+   "checksum_refused": true,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "init_nan",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.9999993333331111,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": -0.40739095019576255,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "init_string",
+   "legacy": {
+    "outcome": "unnamed_crash:TypeError",
+    "p_upper": null,
+    "gate": null,
+    "drop": null,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "lr_negative",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.06576044656438074,
+    "gate": "RESTRICTED",
+    "drop": 0.5268479365729678,
+    "harmful": true
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "lr_zero",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.24241626054633658,
+    "gate": "INSPECT_FIRST",
+    "drop": 0.35019212259101196,
+    "harmful": true
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "lr_nan",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.9999993333331111,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": -0.40739095019576255,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "stumps_empty",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.24241626054633658,
+    "gate": "INSPECT_FIRST",
+    "drop": 0.35019212259101196,
+    "harmful": true
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "stump_left_right_swapped",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.17400581143439212,
+    "gate": "INSPECT_FIRST",
+    "drop": 0.41860257170295645,
+    "harmful": true
+   },
+   "schema_refused": false,
+   "checksum_refused": true,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "stump_f_out_of_range",
+   "legacy": {
+    "outcome": "unnamed_crash:IndexError",
+    "p_upper": null,
+    "gate": null,
+    "drop": null,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "stump_f_negative",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.06550159836246353,
+    "gate": "RESTRICTED",
+    "drop": 0.527106784774885,
+    "harmful": true
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "stump_thr_nan",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.6338331352906542,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": -0.04122475215330568,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "stump_left_nan",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.9999993333331111,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": -0.40739095019576255,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "safety_kappa_missing",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.49232403983332346,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.10028434330402508,
+    "harmful": true
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "safety_kappa_below1",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.32654499563612865,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.2660633875012199,
+    "harmful": true
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "safety_kappa_nan",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": NaN,
+    "gate": "REOCCUPY_MONITOR",
+    "drop": NaN,
+    "harmful": true
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "safety_kappa_string",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5926083831373485,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.0,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "features_reversed",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5926083831373485,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.0,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "features_missing_one",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5926083831373485,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.0,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "unknown_top_key",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5926083831373485,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.0,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "trained_on_missing",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5926083831373485,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.0,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "trained_on_rows_zero",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5926083831373485,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.0,
+    "harmful": false
+   },
+   "schema_refused": true,
+   "checksum_refused": false,
+   "fixed_refused": true
+  },
+  {
+   "mutation": "sha256_tampered",
+   "legacy": {
+    "outcome": "scored",
+    "p_upper": 0.5926083831373485,
+    "gate": "DO_NOT_REOCCUPY",
+    "drop": 0.0,
+    "harmful": false
+   },
+   "schema_refused": false,
+   "checksum_refused": true,
+   "fixed_refused": true
+  }
+ ]
+}
