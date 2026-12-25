@@ -237,5 +237,57 @@ class TestAssess(unittest.TestCase):
             os.unlink(path)
 
 
+class TestArtifactContract(unittest.TestCase):
+    """0.4.0: malformed model artifacts refused by field name."""
+
+    def _mutated(self, fn):
+        import copy
+        from sakangate.model import load_model
+        model = copy.deepcopy(load_model())
+        fn(model)
+        return model
+
+    def test_shipped_artifact_validates(self):
+        from sakangate.model import load_model, validate_model
+        validate_model(load_model())
+
+    def test_missing_kappa_refused_by_name(self):
+        from sakangate.model import ModelContractError, validate_model
+        with self.assertRaises(ModelContractError) as ctx:
+            validate_model(self._mutated(lambda d: d.pop("safety_kappa")))
+        self.assertIn("safety_kappa", str(ctx.exception))
+
+    def test_kappa_below_one_refused(self):
+        from sakangate.model import ModelContractError, validate_model
+        with self.assertRaises(ModelContractError):
+            validate_model(self._mutated(lambda d: d.update(safety_kappa=0.5)))
+
+    def test_schema_valid_wrong_value_caught_by_checksum(self):
+        from sakangate.model import ModelContractError, validate_model
+        model = self._mutated(lambda d: d.update(init=-20.0))
+        validate_model(model, check_checksum=False)  # schema alone passes
+        with self.assertRaises(ModelContractError) as ctx:
+            validate_model(model)
+        self.assertIn("sha256", str(ctx.exception))
+
+    def test_predict_refuses_mutated_model(self):
+        from sakangate.model import ModelContractError, predict_proba
+        payload = {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
+                   "aftershocks": AFTER, "districts": DISTRICTS, "crews": 2}
+        feats = assess(payload)["features"]
+        with self.assertRaises(ModelContractError):
+            predict_proba(feats, self._mutated(lambda d: d.update(lr=-d["lr"])))
+
+    def test_sheet_carries_fingerprint_and_validity(self):
+        from sakangate.report import render
+        payload = {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
+                   "aftershocks": AFTER, "districts": DISTRICTS, "crews": 2}
+        sheet = render(assess(payload))
+        self.assertIn("Model fingerprint:", sheet)
+        self.assertIn("date not supplied", sheet)
+        dated = render(assess(dict(payload, date="2023-02-13")))
+        self.assertIn("Sheet valid for: 2023-02-13", dated)
+
+
 if __name__ == "__main__":
     unittest.main()
