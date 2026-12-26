@@ -4,12 +4,14 @@ import json
 import sys
 
 from .allocate import sakan_allocate
+from .contracts import validate_payload
 from .features import derive
 from .model import ModelContractError, load_model, model_fingerprint, predict_proba, safety_upper
 from .report import render
 
 
 def assess(payload, use_safety=True):
+    validate_payload(payload)  # 0.5.0 input contract, refused by field name
     main = payload["mainshock"]
     days = float(main["days_since"])
     feats, extras = derive(main["magnitude"], main["depth_km"], days,
@@ -52,8 +54,15 @@ def main(argv=None):
     a.add_argument("--no-safety", action="store_true",
                    help="gate on the raw probability instead of the safety upper bound")
     args = parser.parse_args(argv)
-    with open(args.input, encoding="utf-8") as fh:
-        payload = json.load(fh)
+    try:
+        with open(args.input, encoding="utf-8") as fh:
+            payload = json.load(fh)
+    except OSError as exc:
+        print(f"sakangate: cannot read input: {exc}", file=sys.stderr)
+        return 2
+    except json.JSONDecodeError as exc:
+        print(f"sakangate: input is not valid JSON: {exc}", file=sys.stderr)
+        return 2
     try:
         result = assess(payload, use_safety=not args.no_safety)
     except ModelContractError as exc:
