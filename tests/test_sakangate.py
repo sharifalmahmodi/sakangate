@@ -289,5 +289,48 @@ class TestArtifactContract(unittest.TestCase):
         self.assertIn("Sheet valid for: 2023-02-13", dated)
 
 
+class TestInputContract(unittest.TestCase):
+    """0.5.0: malformed assessment payloads refused by field name."""
+
+    def _payload(self):
+        return {"mainshock": {"magnitude": 7.8, "depth_km": 10, "days_since": 7},
+                "aftershocks": [dict(a) for a in AFTER],
+                "districts": [dict(d) for d in DISTRICTS], "crews": 2}
+
+    def test_negative_fragility_refused_not_reoccupy(self):
+        from sakangate.contracts import InputContractError
+        payload = self._payload()
+        payload["districts"][0]["fragility"] = -0.5
+        with self.assertRaises(InputContractError) as ctx:
+            assess(payload)
+        self.assertIn("fragility", str(ctx.exception))
+
+    def test_typo_key_and_empty_districts_refused(self):
+        from sakangate.contracts import InputContractError
+        payload = self._payload()
+        payload["district"] = payload.pop("districts")
+        with self.assertRaises(InputContractError):
+            assess(payload)
+        payload = self._payload(); payload["districts"] = []
+        with self.assertRaises(InputContractError):
+            assess(payload)
+
+    def test_bool_and_fractional_crews_refused(self):
+        from sakangate.contracts import InputContractError
+        for bad in (True, 0, -2, 2.9, "2"):
+            payload = self._payload(); payload["crews"] = bad
+            with self.assertRaises(InputContractError):
+                assess(payload)
+
+    def test_clean_payload_and_metadata_keys_pass(self):
+        payload = self._payload(); payload["_comment"] = "operator note"
+        result = assess(payload)
+        self.assertIn("p_upper", result)
+        payload["date"] = "next-tuesday"
+        from sakangate.contracts import InputContractError
+        with self.assertRaises(InputContractError):
+            assess(payload)
+
+
 if __name__ == "__main__":
     unittest.main()
