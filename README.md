@@ -134,6 +134,27 @@ Protocol: `scripts/artifact_integrity_benchmark.py` →
 
 ![Artifact-integrity benchmark, real output](docs/screenshots/06-artifact-integrity.png)
 
+**Input contract (0.5.0):** the assessment payload itself is now validated
+whole before scoring and refused by field name — mainshock, aftershock and
+district field types/ranges, whole-number crews, a real `YYYY-MM-DD` date,
+non-empty districts, and unknown/misspelled keys (keys starting with `_`
+remain operator metadata). Measured live on unmodified 0.4.0 with 42
+one-field corruptions of the Turkey 2023 day-7 example (clean upper bound
+59.3%, reference district `DO_NOT_REOCCUPY`): **37/42 scored silently, 13
+harmful, 5 unnamed crashes** — fragility `-0.5` flipped the reference gate
+to `REOCCUPY_MONITOR`, a misspelled `district` key printed an empty sheet
+with exit 0, `crews=0` silently became one crew and cut the schedule
+3360 → 560 buildings, `days_since=9999` dropped the upper bound to 12.0%.
+Now **42/42 are refused by field name** and the clean example is identical;
+CLI file/JSON errors exit 2 with a named message instead of a traceback.
+Declared residuals: aftershocks after `days_since` are still excluded by
+design (no future leakage), and an in-range-but-wrong value cannot be
+detected by any contract. Headline validation unchanged, not re-run.
+Protocol: `scripts/input_contract_benchmark.py` → `docs/input-contract.json`.
+
+![Input-contract benchmark, real output](docs/screenshots/07-input-contract.png)
+
+
 
 No internet, no account, no dependencies: Python ≥3.9 standard library only.
 The model is an auditable JSON file (`src/sakangate/data/model.json`);

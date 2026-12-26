@@ -4,6 +4,25 @@ All notable changes to SakanGate. Semantic versioning; the model JSON and
 gate thresholds are part of the public behaviour and only change in minor
 releases with the evaluation re-run and printed.
 
+## [0.5.0] - 2026-12-26
+- Input contract: the assessment payload is validated whole before scoring
+  and refused by field name (mainshock/aftershock/district types and wide
+  physical ranges, fragility 0-1, whole-number crews/buildings, real
+  YYYY-MM-DD date, non-empty districts, unknown/misspelled keys refused;
+  `_`-prefixed keys remain metadata). Measured live on unmodified 0.4.0
+  with 42 one-field corruptions of the real Turkey 2023 day-7 example
+  (clean p_upper 0.5926, reference DO_NOT_REOCCUPY): 37/42 scored
+  silently, 13 harmful (fragility -0.5 -> REOCCUPY_MONITOR; typo key
+  'district' or empty/missing districts -> empty sheet exit 0; crews
+  0/-2/true -> 1 crew, schedule 3360 -> 560; days_since 9999 ->
+  p_upper 0.1203 gate downgraded; magnitude true scored as M1.0),
+  5 unnamed crashes. After: 42/42 refused by field name, clean example
+  identical, CLI file/JSON errors exit 2 named instead of traceback.
+  Residuals declared: aftershocks after days_since excluded by design;
+  in-range-but-wrong values undetectable. Headline LOSO unchanged, not
+  re-run. scripts/input_contract_benchmark.py + docs/input-contract.json;
+  4 new tests (35 total).
+
 ## [0.4.0] - 2026-12-25
 - Artifact contract: model.json is validated whole on load (and when a
   model dict is passed to predict_proba/safety_upper) and refused by field
