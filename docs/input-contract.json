@@ -1,0 +1,200 @@
+{
+  "protocol": "42 one-field corruptions of examples/turkey-2023-day7.json through assess(); harmful = reference gate downgrade, p_upper drop >=0.05, schedule total change, or empty sheet",
+  "clean": {
+    "p": 0.49232403983332346,
+    "p_upper": 0.5926083831373485,
+    "reference_gate": "DO_NOT_REOCCUPY",
+    "schedule_buildings": 3360
+  },
+  "legacy_0_4_0_measured_live_pre_fix": {
+    "total": 42,
+    "scored_silently": 37,
+    "harmful": 13,
+    "unnamed_crashes": 5,
+    "worst": [
+      "districts[0].fragility=-0.5 -> gate REOCCUPY_MONITOR",
+      "typo key 'district' / districts=[]/missing -> empty sheet, exit 0",
+      "crews=0/-2/true -> 1 crew, schedule 3360 -> 560 buildings",
+      "mainshock.days_since=9999 -> p_upper 0.5926 -> 0.1203, gate downgraded",
+      "mainshock.magnitude=true -> scored as M1.0, p_upper 0.5202"
+    ]
+  },
+  "fixed_refused": 42,
+  "fixed_total": 42,
+  "clean_identical": true,
+  "refusals": [
+    {
+      "case": "mainshock.magnitude=999",
+      "refusal": "mainshock.magnitude: 999 outside allowed range [3, 10.5]"
+    },
+    {
+      "case": "mainshock.magnitude=-1",
+      "refusal": "mainshock.magnitude: -1 outside allowed range [3, 10.5]"
+    },
+    {
+      "case": "mainshock.magnitude='7.8'",
+      "refusal": "mainshock.magnitude: must be a number, got '7.8'"
+    },
+    {
+      "case": "mainshock.magnitude=true",
+      "refusal": "mainshock.magnitude: must be a number, got True"
+    },
+    {
+      "case": "mainshock.magnitude=NaN",
+      "refusal": "mainshock.magnitude: must be finite, got nan"
+    },
+    {
+      "case": "mainshock.magnitude missing",
+      "refusal": "mainshock.magnitude: missing required field"
+    },
+    {
+      "case": "mainshock.depth_km=-10",
+      "refusal": "mainshock.depth_km: -10 outside allowed range [0, 700]"
+    },
+    {
+      "case": "mainshock.depth_km=99999",
+      "refusal": "mainshock.depth_km: 99999 outside allowed range [0, 700]"
+    },
+    {
+      "case": "mainshock.days_since=-3",
+      "refusal": "mainshock.days_since: -3 outside allowed range (0, 365]"
+    },
+    {
+      "case": "mainshock.days_since=0",
+      "refusal": "mainshock.days_since: 0 outside allowed range (0, 365]"
+    },
+    {
+      "case": "mainshock.days_since=9999",
+      "refusal": "mainshock.days_since: 9999 outside allowed range (0, 365]"
+    },
+    {
+      "case": "mainshock.days_since='7'",
+      "refusal": "mainshock.days_since: must be a number, got '7'"
+    },
+    {
+      "case": "aftershocks[0].magnitude=NaN",
+      "refusal": "aftershocks[0].magnitude: must be finite, got nan"
+    },
+    {
+      "case": "aftershocks[0].magnitude=99",
+      "refusal": "aftershocks[0].magnitude: 99 outside allowed range [-2, 10.5]"
+    },
+    {
+      "case": "aftershocks[0].days_after=-1",
+      "refusal": "aftershocks[0].days_after: -1 outside allowed range [0, 3650]"
+    },
+    {
+      "case": "aftershocks[0].distance_km=-50",
+      "refusal": "aftershocks[0].distance_km: -50 outside allowed range [0, 20000]"
+    },
+    {
+      "case": "aftershocks[0].depth_km=-5",
+      "refusal": "aftershocks[0].depth_km: -5 outside allowed range [0, 700]"
+    },
+    {
+      "case": "aftershocks[0].magnitude missing",
+      "refusal": "aftershocks[0].magnitude: missing required field"
+    },
+    {
+      "case": "aftershocks=dict",
+      "refusal": "aftershocks: must be a list, got dict"
+    },
+    {
+      "case": "districts[0].fragility=2.5",
+      "refusal": "districts[0].fragility: 2.5 outside allowed range [0, 1]"
+    },
+    {
+      "case": "districts[0].fragility=-0.5",
+      "refusal": "districts[0].fragility: -0.5 outside allowed range [0, 1]"
+    },
+    {
+      "case": "districts[0].fragility='0.85'",
+      "refusal": "districts[0].fragility: must be a number, got '0.85'"
+    },
+    {
+      "case": "districts[0].fragility=true",
+      "refusal": "districts[0].fragility: must be a number, got True"
+    },
+    {
+      "case": "districts[0].occupants=-1000",
+      "refusal": "districts[0].occupants: -1000 outside allowed range [0, 1e+09]"
+    },
+    {
+      "case": "districts[0].buildings=-50",
+      "refusal": "districts[0].buildings: -50 outside allowed range [0, 10000000]"
+    },
+    {
+      "case": "districts[0].buildings=10.9",
+      "refusal": "districts[0].buildings: must be a whole number, got 10.9"
+    },
+    {
+      "case": "districts[0].buildings=true",
+      "refusal": "districts[0].buildings: must be an integer, got True"
+    },
+    {
+      "case": "districts[0].distance_km=-15",
+      "refusal": "districts[0].distance_km: -15 outside allowed range [0, 2000]"
+    },
+    {
+      "case": "districts[0].name=''",
+      "refusal": "districts[0].name: must be a non-empty string, got ''"
+    },
+    {
+      "case": "districts[0].name=123",
+      "refusal": "districts[0].name: must be a non-empty string, got 123"
+    },
+    {
+      "case": "districts=[]",
+      "refusal": "districts: must be a non-empty list — an assessment with no districts prints an empty sheet families could mistake for an all-clear"
+    },
+    {
+      "case": "districts missing",
+      "refusal": "districts: missing required field"
+    },
+    {
+      "case": "typo key 'district'",
+      "refusal": "payload: unknown key(s) 'district' (misspelled field? keys starting with _ are metadata)"
+    },
+    {
+      "case": "crews=0",
+      "refusal": "crews: 0 outside allowed range [1, 100000]"
+    },
+    {
+      "case": "crews=-2",
+      "refusal": "crews: -2 outside allowed range [1, 100000]"
+    },
+    {
+      "case": "crews=2.9",
+      "refusal": "crews: must be a whole number, got 2.9"
+    },
+    {
+      "case": "crews=true",
+      "refusal": "crews: must be an integer, got True"
+    },
+    {
+      "case": "buildings_per_crew_day=0",
+      "refusal": "buildings_per_crew_day: 0 outside allowed range [1, 1000000]"
+    },
+    {
+      "case": "buildings_per_crew_day=-5",
+      "refusal": "buildings_per_crew_day: -5 outside allowed range [1, 1000000]"
+    },
+    {
+      "case": "date='next-tuesday'",
+      "refusal": "date: not a real YYYY-MM-DD date: 'next-tuesday'"
+    },
+    {
+      "case": "date=20261226",
+      "refusal": "date: must be a YYYY-MM-DD string, got 20261226"
+    },
+    {
+      "case": "mainshock missing",
+      "refusal": "mainshock: missing required field"
+    }
+  ],
+  "residuals": [
+    "keys starting with _ are metadata, ignored",
+    "aftershocks after days_since excluded by design (no future leakage)",
+    "in-range-but-wrong values cannot be detected by a contract"
+  ]
+}
